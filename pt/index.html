@@ -595,9 +595,14 @@ function grade(id,ok){const it=st.it[id]||(st.it[id]={s:0,d:0,w:0});if(ok){it.s=
 
 let VO=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));VO=v.find(x=>/it[-_]IT/i.test(x.lang)&&/google|natural|premium|enhanced|alice|luca|federica|elsa|isabella/i.test(x.name))||v.find(x=>/it[-_]IT/i.test(x.lang))||v[0]||null}catch(e){}}
-const canSpeak='speechSynthesis' in window;
-if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
-function say(t,slow){if(!canSpeak||!st.audio||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(VO)u.voice=VO;u.rate=slow?.6:.92;speechSynthesis.speak(u)}catch(e){}}
+const hasSS='speechSynthesis' in window;
+// Android WebView (the Median APK) has no speechSynthesis: fall back to online Italian audio.
+const canSpeak=true;
+let AU=null;
+function netSay(t,slow){try{if(AU)AU.pause();const q=encodeURIComponent(String(t).slice(0,200));const src=[];if(/^https?:/.test(location.protocol))src.push('/api/tts?q='+q);src.push('https://translate.google.com/translate_tts?ie=UTF-8&tl=it&client=tw-ob&q='+q);let i=0;const a=new Audio();AU=a;const go=()=>{a.src=src[i];a.defaultPlaybackRate=a.playbackRate=slow?.7:1;const p=a.play();if(p&&p.catch)p.catch(()=>{})};a.onerror=()=>{if(++i<src.length)go()};go()}catch(e){}}
+function hush(){try{if(hasSS)speechSynthesis.cancel()}catch(e){}try{if(AU)AU.pause()}catch(e){}}
+if(hasSS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function say(t,slow){if(!st.audio||!t)return;hush();if(!(hasSS&&VO))return netSay(t,slow);try{const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';if(VO)u.voice=VO;u.rate=slow?.6:.92;speechSynthesis.speak(u)}catch(e){}}
 const audioOn=()=>canSpeak&&st.audio;
 
 function others(field,id,n,sameUnit){const u=P[id].u;let pool=ALL.filter(x=>x!==id&&norm(P[x][field])!==norm(P[id][field]));const su=pool.filter(x=>P[x].u===u);if(sameUnit&&su.length>=n)pool=su;return shuf(pool).slice(0,n).map(x=>P[x][field])}
@@ -644,7 +649,7 @@ function vMe(){const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.g
  <div class="card"><h3>XP nos últimos 7 dias</h3><div class="days">${d.map(([l,v])=>`<div><span>${v||''}</span><i style="height:${v/mx*100}%"></i>${l}</div>`).join('')}</div></div>
  <div class="card"><h3>Conquistas</h3><p class="mut small" style="margin-top:0">${[['Primeira cena',st.stats.les>=1],['Contador de histórias (3 histórias)',st.stats.sto>=3],['Perfeccionista (5 lições sem erro)',st.stats.perf>=5],['Ofensiva de 7 dias',st.streak>=7],['Combo de 15',st.stats.best>=15],['Fim da Seção 1',secDone(0,8)]].map(([t,o])=>`${o?'✓':'○'} ${t}`).join('<br>')}</p></div>
  <div class="card"><h3>Meta diária</h3><div class="pick">${[[10,'Leve'],[20,'Regular'],[30,'Séria'],[50,'Intensa']].map(([g,l])=>`<button class="chip ${st.goal===g?'on':''}" data-a="goal" data-g="${g}">${l} · ${g} XP</button>`).join('')}</div></div>
- <div class="card"><h3>Áudio em italiano</h3><p class="mut small" style="margin-top:0">${canSpeak?`Usa a voz do seu sistema${VO?` (${esc(VO.name)})`:''}. Sem voz italiana instalada, a pronúncia pode sair com sotaque.`:'Seu navegador não oferece síntese de voz, então os exercícios de escuta ficam desligados.'}</p><div class="pick"><button class="chip ${st.audio?'on':''}" data-a="audio" ${canSpeak?'':'disabled'}>${st.audio?'Áudio ligado':'Áudio desligado'}</button><button class="chip" data-a="say" data-t="Ciao! Benvenuti al cinema.">Testar voz</button></div></div>
+ <div class="card"><h3>Áudio em italiano</h3><p class="mut small" style="margin-top:0">${hasSS&&VO?`Usa a voz italiana do seu sistema (${esc(VO.name)}).`:'Usa áudio italiano online, então precisa de internet.'}</p><div class="pick"><button class="chip ${st.audio?'on':''}" data-a="audio" ${canSpeak?'':'disabled'}>${st.audio?'Áudio ligado':'Áudio desligado'}</button><button class="chip" data-a="say" data-t="Ciao! Benvenuti al cinema.">Testar voz</button></div></div>
  <div class="card"><h3>Onde seu progresso fica salvo</h3>${SBC?sbCard():`<p class="mut small" style="margin:0">${CL.state==='cloud'?'Na sua conta Claude: abra o app em qualquer aparelho e continue de onde parou.':CL.state==='err'?'Não consegui falar com sua conta agora. O progresso continua salvo neste navegador e sobe para a conta quando a conexão voltar.':'Neste navegador. Ao abrir o app logado na sua conta Claude, ele passa a ser salvo na conta.'}</p>`}</div>
  <div class="card"><h3>Recomeçar</h3><p class="mut small" style="margin-top:0">Apaga todo o progresso, neste navegador e na sua conta.</p><button class="btn sec" data-a="reset">Apagar progresso</button></div></div>`}
 
@@ -713,7 +718,7 @@ function result(ok,e,acc){const ft=$('#ft');const p=e.id?P[e.id]:null;
  save()}
 function next(){if(S.mode==='legend'&&S.lives<=0){endSession(false,'legend');return}S.i++;if(S.i>=S.q.length){endSession(true);return}drawEx()}
 function quit(){if(!S)return;modal(`<h2>Sair da lição?</h2><p>Você vai perder o progresso desta lição.</p><div class="acts"><button class="btn" data-a="close">Continuar estudando</button><button class="btn sec" data-a="quit-yes">Sair</button></div>`)}
-function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML='';document.body.style.overflow='';S=null;try{speechSynthesis.cancel()}catch(e){}render()}
+function closeOv(){$('#ov').hidden=true;$('#ov').innerHTML='';document.body.style.overflow='';S=null;hush();render()}
 function award(xp){st.xp+=xp;const t=dayStr();const before=st.days[t]||0;st.days[t]=before+xp;ev('xp',xp);const nb=bumpStreak();return{nb,goalHit:before<st.goal&&before+xp>=st.goal}}
 function endSession(win){const n=S.node;
  if(!win){$('#ov').innerHTML=`<div class="res"><h1 style="font-size:40px">Quase!</h1><p class="lead" style="max-width:460px;margin:12px auto">Você usou as 3 chances do desafio lendário. Revise a unidade e tente de novo.</p><button class="btn sec" data-a="done">Voltar à trilha</button></div>`;save();return}
