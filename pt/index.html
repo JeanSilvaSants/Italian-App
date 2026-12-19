@@ -91,7 +91,7 @@ svg{display:block}
 .voc.dim{opacity:.45}
 .spk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff;flex:none}
 .spk svg{width:22px;height:22px}
-input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=search],input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin-top:10px}
 .days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mut);gap:4px}
 .days i{display:block;width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 2px 2px;min-height:3px}
@@ -568,6 +568,19 @@ const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Err
 async function pull(first){try{const snap=await withTO(CL.doc.get(),10000);if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));if(r&&r.v===1&&(first?(r.xp||0)>=(st.xp||0):(r.xp||0)>(st.xp||0))){if(S)return;load(r);try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}CL.ref=CL.doc;CL.state='cloud';render();return}CL.ref=CL.doc;push();return}if(snap.metadata&&snap.metadata.fromCache)return;CL.ref=CL.doc;push()}catch(e){if(!CL.ref)CL.state='err'}}
 async function cloud(){try{const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;CL.doc=db.doc('data/users/'+id+'/progress');await pull(true);if(tab==='me')render();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CL.doc&&!S)pull(false)})}catch(e){}}
 
+/* Supabase sync (used outside Claude: Vercel, Median APK). Fill in url + key to turn it on. */
+const SB={url:'https://bxoynunlygwmjhaeebmu.supabase.co',key:'sb_publishable_rUqm0l7z3SIkwtu-2A_UHQ_Fpox85Mg'};
+let SBC=null,SBU=null,SBmail='',SBerr='',SBbusy=false;
+function sbDoc(uid){return{get:async()=>{const{data,error}=await SBC.from('progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return{exists:!!data,data:()=>data&&data.data,metadata:{}}},set:async v=>{const{error}=await SBC.from('progress').upsert({user_id:uid,data:v,updated_at:new Date().toISOString()});if(error)throw error}}}
+async function sbLink(){CL.ref=null;CL.doc=sbDoc(SBU.id);await pull(true);if(tab==='me')render()}
+async function sbStart(){if(!SB.url||!SB.key||SBC)return;try{if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=no;document.head.appendChild(s)});SBC=supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});SBC.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user;if(u&&(!SBU||SBU.id!==u.id)){SBU=u;setTimeout(sbLink,0)}else if(!u&&SBU){SBU=null;CL.ref=null;CL.doc=null;CL.state='local';if(tab==='me')render()}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SBU&&CL.doc&&!S)pull(false)});if(tab==='me')render()}catch(e){SBC=null;CL.state='err'}}
+function sbCard(){if(SBU)return`<p class="mut small" style="margin-top:0">${CL.state==='err'?'Não consegui falar com sua conta agora. O progresso continua salvo neste aparelho e sincroniza quando a conexão voltar.':`<b>Sincronizado com sua conta</b> (${esc(SBU.email||'')}). Abra o app em qualquer aparelho, entre com este e-mail e continue de onde parou.`}</p><button class="btn sec" data-a="sb-out">Sair</button>`;
+ const er=SBerr?`<p class="small" style="color:var(--red);margin:8px 0 0">${esc(SBerr)}</p>`:'';
+ return`<p class="mut small" style="margin-top:0">Salvo só neste aparelho. Entre na sua conta para guardar o progresso e continuar em qualquer aparelho.</p><input type="email" id="sbmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Seu e-mail" aria-label="Seu e-mail" value="${esc(SBmail)}"><input type="password" id="sbpw" autocomplete="current-password" placeholder="Senha (mínimo 6 caracteres)" aria-label="Senha (mínimo 6 caracteres)" style="margin-top:8px">${er}<div class="pick" style="margin-top:10px"><button class="btn" data-a="sb-in" ${SBbusy?'disabled':''}>Entrar</button><button class="btn sec" data-a="sb-up" ${SBbusy?'disabled':''}>Criar conta</button></div>`}
+function sbMsg(e){const m=(e&&e.message)||'';return /invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered/i.test(m)?'Este e-mail já tem conta. Toque em Entrar.':/not confirmed/i.test(m)?'Este e-mail ainda não foi confirmado. Abra o link do e-mail que enviamos e depois entre.':m}
+function sbAuth(up){const v=($('#sbmail')?.value||'').trim(),pw=$('#sbpw')?.value||'';SBmail=v;if(!/^\S+@\S+\.\S+$/.test(v)){SBerr='Digite um e-mail válido.';render();return}if(pw.length<6){SBerr='A senha precisa ter pelo menos 6 caracteres.';render();return}sbAct(async()=>{const{data,error}=up?await SBC.auth.signUp({email:v,password:pw}):await SBC.auth.signInWithPassword({email:v,password:pw});if(error)throw error;if(!data.session)throw new Error('Conta criada, mas o servidor pede confirmação por e-mail. Abra o link do e-mail e depois entre aqui.');toast('Pronto! Seu progresso agora está sincronizado.')})}
+async function sbAct(f){if(!SBC||SBbusy)return;SBbusy=true;SBerr='';render();try{await f()}catch(e){SBerr=sbMsg(e)||'Não consegui falar com o servidor. Verifique a conexão e tente de novo.'}SBbusy=false;render()}
+
 function streakNow(){if(!st.last)return 0;const g=dayNum(dayStr())-dayNum(st.last);return g<=1?st.streak:0}
 function bumpStreak(){const t=dayStr();if(st.last===t)return false;const g=st.last?dayNum(t)-dayNum(st.last):99;if(!st.last)st.streak=1;else if(g===1)st.streak++;else st.streak=1;st.last=t;return true}
 const todayXp=()=>st.days[dayStr()]||0;
@@ -632,7 +645,7 @@ function vMe(){const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.g
  <div class="card"><h3>Conquistas</h3><p class="mut small" style="margin-top:0">${[['Primeira cena',st.stats.les>=1],['Contador de histórias (3 histórias)',st.stats.sto>=3],['Perfeccionista (5 lições sem erro)',st.stats.perf>=5],['Ofensiva de 7 dias',st.streak>=7],['Combo de 15',st.stats.best>=15],['Fim da Seção 1',secDone(0,8)]].map(([t,o])=>`${o?'✓':'○'} ${t}`).join('<br>')}</p></div>
  <div class="card"><h3>Meta diária</h3><div class="pick">${[[10,'Leve'],[20,'Regular'],[30,'Séria'],[50,'Intensa']].map(([g,l])=>`<button class="chip ${st.goal===g?'on':''}" data-a="goal" data-g="${g}">${l} · ${g} XP</button>`).join('')}</div></div>
  <div class="card"><h3>Áudio em italiano</h3><p class="mut small" style="margin-top:0">${canSpeak?`Usa a voz do seu sistema${VO?` (${esc(VO.name)})`:''}. Sem voz italiana instalada, a pronúncia pode sair com sotaque.`:'Seu navegador não oferece síntese de voz, então os exercícios de escuta ficam desligados.'}</p><div class="pick"><button class="chip ${st.audio?'on':''}" data-a="audio" ${canSpeak?'':'disabled'}>${st.audio?'Áudio ligado':'Áudio desligado'}</button><button class="chip" data-a="say" data-t="Ciao! Benvenuti al cinema.">Testar voz</button></div></div>
- <div class="card"><h3>Onde seu progresso fica salvo</h3><p class="mut small" style="margin:0">${CL.state==='cloud'?'Na sua conta Claude: abra o app em qualquer aparelho e continue de onde parou.':CL.state==='err'?'Não consegui falar com sua conta agora. O progresso continua salvo neste navegador e sobe para a conta quando a conexão voltar.':'Neste navegador. Ao abrir o app logado na sua conta Claude, ele passa a ser salvo na conta.'}</p></div>
+ <div class="card"><h3>Onde seu progresso fica salvo</h3>${SBC?sbCard():`<p class="mut small" style="margin:0">${CL.state==='cloud'?'Na sua conta Claude: abra o app em qualquer aparelho e continue de onde parou.':CL.state==='err'?'Não consegui falar com sua conta agora. O progresso continua salvo neste navegador e sobe para a conta quando a conexão voltar.':'Neste navegador. Ao abrir o app logado na sua conta Claude, ele passa a ser salvo na conta.'}</p>`}</div>
  <div class="card"><h3>Recomeçar</h3><p class="mut small" style="margin-top:0">Apaga todo o progresso, neste navegador e na sua conta.</p><button class="btn sec" data-a="reset">Apagar progresso</button></div></div>`}
 
 function modal(h){$('#modal').innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${h}</div>`;$('#modal').hidden=false}
@@ -728,6 +741,9 @@ function finishStory(){const n=S.node;const r=award(15);st.prog[n.id]=(st.prog[n
  $('#ov').innerHTML=`<div class="res"><span class="tag">História concluída</span><h1 style="font-size:clamp(36px,8vw,52px);margin-top:8px">Fine.</h1>${r.nb?`<p class="lead" style="margin-top:12px">Ofensiva: ${st.streak} dia${st.streak>1?'s':''} seguidos.</p>`:''}<div class="stats"><div><span class="mut small">XP</span><b>+15</b></div><div><span class="mut small">Perguntas</span><b>${S.ok}</b></div><div><span class="mut small">Erros</span><b>${S.bad}</b></div></div><button class="btn" data-a="done" id="donebtn" style="min-width:220px">Continuar</button></div>`;$('#donebtn').focus()}
 
 const A={
+'sb-in':()=>sbAuth(false),
+'sb-up':()=>sbAuth(true),
+'sb-out':()=>sbAct(async()=>{await SBC.auth.signOut();SBU=null;CL.ref=null;CL.doc=null;CL.state='local';toast('Você saiu. O progresso continua neste aparelho.')}),
 tab:b=>{tab=b.dataset.v;closeModal();render();window.scrollTo(0,0)},
 node:b=>{const n=NODES[+b.dataset.n];if(n.idx>curIdx()){toast('Complete as etapas anteriores para desbloquear.');return}startNode(n)},
 guide:b=>guide(+b.dataset.u),
@@ -753,14 +769,14 @@ reset:()=>modal(`<h2>Apagar todo o progresso?</h2><p>XP, ofensiva e frases apren
 prac:b=>startPrac(b.dataset.m)
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b,e)});
-document.addEventListener('input',e=>{if(e.target.id==='vq')$('#vlist').innerHTML=vocList(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='sbmail')SBmail=e.target.value;if(e.target.id==='vq')$('#vlist').innerHTML=vocList(e.target.value)});
 document.addEventListener('keydown',e=>{if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}if($('#ov').hidden||!S)return;
  if(e.key==='Enter'){const c=$('#chk')||$('#donebtn');if(c&&!c.disabled&&c.style.display!=='none'){e.preventDefault();c.click()}return}
  if(S.mode!=='story'&&!S.checked&&/^[1-4]$/.test(e.key)&&document.activeElement.id!=='typ'){const o=document.querySelectorAll('.opts .opt')[+e.key-1];if(o)o.click()}});
 setInterval(()=>{if(!S)hdr()},60e3);
 
 function start(snap){load(snap);try{window.claude?.hot?.snapshot?.(()=>st)}catch(e){}render();const ci=curIdx();if(ci>0&&ci<NODES.length){const el=document.getElementById('unit-'+NODES[ci].u);if(el&&NODES[ci].u>0)el.scrollIntoView()}}
-let tries=0;const go=()=>{if(window.claude&&typeof claude.use==='function')cloud();else if(++tries<6)setTimeout(go,1000)};go();
+let tries=0;const go=()=>{if(window.claude&&typeof claude.use==='function')cloud();else if(++tries<6)setTimeout(go,1000);else sbStart()};if(!window.claude&&SB.url)sbStart();else go();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
