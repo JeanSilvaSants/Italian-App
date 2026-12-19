@@ -91,7 +91,7 @@ svg{display:block}
 .voc.dim{opacity:.45}
 .spk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff;flex:none}
 .spk svg{width:22px;height:22px}
-input[type=search],input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=search],input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin-top:10px}
 .days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--mut);gap:4px}
 .days i{display:block;width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 2px 2px;min-height:3px}
@@ -570,15 +570,16 @@ async function cloud(){try{const db=await claude.use('db');const user=await clau
 
 /* Supabase sync (used outside Claude: Vercel, Median APK). Fill in url + key to turn it on. */
 const SB={url:'https://bxoynunlygwmjhaeebmu.supabase.co',key:'sb_publishable_rUqm0l7z3SIkwtu-2A_UHQ_Fpox85Mg'};
-let SBC=null,SBU=null,SBmail='',SBstep=0,SBerr='',SBbusy=false;
+let SBC=null,SBU=null,SBmail='',SBerr='',SBbusy=false;
 function sbDoc(uid){return{get:async()=>{const{data,error}=await SBC.from('progress').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return{exists:!!data,data:()=>data&&data.data,metadata:{}}},set:async v=>{const{error}=await SBC.from('progress').upsert({user_id:uid,data:v,updated_at:new Date().toISOString()});if(error)throw error}}}
 async function sbLink(){CL.ref=null;CL.doc=sbDoc(SBU.id);await pull(true);if(tab==='me')render()}
 async function sbStart(){if(!SB.url||!SB.key||SBC)return;try{if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=no;document.head.appendChild(s)});SBC=supabase.createClient(SB.url,SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});SBC.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user;if(u&&(!SBU||SBU.id!==u.id)){SBU=u;setTimeout(sbLink,0)}else if(!u&&SBU){SBU=null;CL.ref=null;CL.doc=null;CL.state='local';if(tab==='me')render()}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SBU&&CL.doc&&!S)pull(false)});if(tab==='me')render()}catch(e){SBC=null;CL.state='err'}}
 function sbCard(){if(SBU)return`<p class="mut small" style="margin-top:0">${CL.state==='err'?'Could not reach your account right now. Progress is still saved on this device and will sync when the connection is back.':`<b>Synced to your account</b> (${esc(SBU.email||'')}). Open the app on any device, sign in with this email and pick up where you left off.`}</p><button class="btn sec" data-a="sb-out">Sign out</button>`;
  const er=SBerr?`<p class="small" style="color:var(--red);margin:8px 0 0">${esc(SBerr)}</p>`:'';
- if(SBstep===1)return`<p class="mut small" style="margin-top:0">We sent a code to <b>${esc(SBmail)}</b>.</p><input type="text" id="sbcode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from the email" aria-label="Code from the email">${er}<div class="pick" style="margin-top:10px"><button class="btn" data-a="sb-verify" ${SBbusy?'disabled':''}>Confirm</button><button class="chip" data-a="sb-back">Use another email</button></div>`;
- return`<p class="mut small" style="margin-top:0">Saved only on this device. Sign in with your email to keep your progress safe and continue on any device.</p><input type="email" id="sbmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" aria-label="Your email" value="${esc(SBmail)}">${er}<button class="btn" style="margin-top:10px" data-a="sb-send" ${SBbusy?'disabled':''}>Send code</button>`}
-async function sbAct(f){if(!SBC||SBbusy)return;SBbusy=true;SBerr='';render();try{await f()}catch(e){SBerr=(e&&e.message)||'Could not reach the server. Check your connection and try again.'}SBbusy=false;render()}
+ return`<p class="mut small" style="margin-top:0">Saved only on this device. Sign in to keep your progress safe and continue on any device.</p><input type="email" id="sbmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email" aria-label="Your email" value="${esc(SBmail)}"><input type="password" id="sbpw" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password (at least 6 characters)" style="margin-top:8px">${er}<div class="pick" style="margin-top:10px"><button class="btn" data-a="sb-in" ${SBbusy?'disabled':''}>Sign in</button><button class="btn sec" data-a="sb-up" ${SBbusy?'disabled':''}>Create account</button></div>`}
+function sbMsg(e){const m=(e&&e.message)||'';return /invalid login/i.test(m)?'Wrong email or password.':/already registered/i.test(m)?'This email already has an account. Tap Sign in.':/not confirmed/i.test(m)?'This email is not confirmed yet. Open the link in the email we sent, then sign in.':m}
+function sbAuth(up){const v=($('#sbmail')?.value||'').trim(),pw=$('#sbpw')?.value||'';SBmail=v;if(!/^\S+@\S+\.\S+$/.test(v)){SBerr='Type a valid email.';render();return}if(pw.length<6){SBerr='The password needs at least 6 characters.';render();return}sbAct(async()=>{const{data,error}=up?await SBC.auth.signUp({email:v,password:pw}):await SBC.auth.signInWithPassword({email:v,password:pw});if(error)throw error;if(!data.session)throw new Error('Account created, but the server asks for email confirmation. Open the link in the email, then sign in here.');toast('Signed in! Your progress is now synced.')})}
+async function sbAct(f){if(!SBC||SBbusy)return;SBbusy=true;SBerr='';render();try{await f()}catch(e){SBerr=sbMsg(e)||'Could not reach the server. Check your connection and try again.'}SBbusy=false;render()}
 
 function streakNow(){if(!st.last)return 0;const g=dayNum(dayStr())-dayNum(st.last);return g<=1?st.streak:0}
 function bumpStreak(){const t=dayStr();if(st.last===t)return false;const g=st.last?dayNum(t)-dayNum(st.last):99;if(!st.last)st.streak=1;else if(g===1)st.streak++;else st.streak=1;st.last=t;return true}
@@ -740,9 +741,8 @@ function finishStory(){const n=S.node;const r=award(15);st.prog[n.id]=(st.prog[n
  $('#ov').innerHTML=`<div class="res"><span class="tag">Story complete</span><h1 style="font-size:clamp(36px,8vw,52px);margin-top:8px">Fine.</h1>${r.nb?`<p class="lead" style="margin-top:12px">Streak: ${st.streak} day${st.streak>1?'s':''} in a row.</p>`:''}<div class="stats"><div><span class="mut small">XP</span><b>+15</b></div><div><span class="mut small">Questions</span><b>${S.ok}</b></div><div><span class="mut small">Mistakes</span><b>${S.bad}</b></div></div><button class="btn" data-a="done" id="donebtn" style="min-width:220px">Continue</button></div>`;$('#donebtn').focus()}
 
 const A={
-'sb-send':()=>{const v=($('#sbmail')?.value||'').trim();SBmail=v;if(!/^\S+@\S+\.\S+$/.test(v)){SBerr='Type a valid email.';render();return}sbAct(async()=>{const{error}=await SBC.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}});if(error)throw error;SBstep=1})},
-'sb-verify':()=>{const c=($('#sbcode')?.value||'').replace(/\s/g,'');if(!c){SBerr='Type the code from the email.';render();return}sbAct(async()=>{const{error}=await SBC.auth.verifyOtp({email:SBmail,token:c,type:'email'});if(error)throw error;SBstep=0;toast('Signed in! Your progress is now synced.')})},
-'sb-back':()=>{SBstep=0;SBerr='';render()},
+'sb-in':()=>sbAuth(false),
+'sb-up':()=>sbAuth(true),
 'sb-out':()=>sbAct(async()=>{await SBC.auth.signOut();SBU=null;CL.ref=null;CL.doc=null;CL.state='local';toast('Signed out. Your progress stays on this device.')}),
 tab:b=>{tab=b.dataset.v;closeModal();render();window.scrollTo(0,0)},
 node:b=>{const n=NODES[+b.dataset.n];if(n.idx>curIdx()){toast('Complete the earlier steps to unlock this.');return}startNode(n)},
