@@ -507,10 +507,176 @@ story:{t:"Un vecchio film",d:"Luca, o vizinho de Bia, finalmente cria coragem pa
 {s:"Luca",f:"Anche a me. Ti va di prendere un aperitivo, un altro giorno?",p:"Eu também. Topa tomar um aperitivo outro dia?"},
 {s:"Bia",f:"Certo! Ci sentiamo?",p:"Claro! A gente se fala?"},
 {q:"O que Bia achou da noite?",o:["Adorou","Achou o filme chato","Chegou atrasada"],a:0},
-{s:"Luca",f:"Ci sentiamo. Buonanotte, Bia!",p:"A gente se fala. Boa noite, Bia!"}]}}
+{s:"Luca",f:"Ci sentiamo. Buonanotte, Bia!",p:"A gente se fala. Boa noite, Bia!"}]}},
+
+{t:"La giornata del commissario",pt:"O dia do comissário",insp:"séries policiais italianas ambientadas na Sicília",topic:"Falar da rotina e dizer as horas",col:"#1f6f8b",ic:"badge",
+ph:[
+["Mi sveglio alle sette.", "Acordo às sete.", "Verbos reflexivos levam pronome: mi sveglio, ti svegli, si sveglia (como \"eu me acordo\")."],
+["Mi alzo subito.", "Levanto na hora.", "Alzarsi = levantar-se. Cuidado: subito quer dizer \"na hora, imediatamente\", não \"de repente\"."],
+["Faccio colazione al bar.", "Tomo café da manhã no bar.", "Fare colazione = tomar café da manhã. Muitos italianos tomam só um cappuccino com cornetto, em pé no balcão."],
+["Vado al lavoro a piedi.", "Vou a pé para o trabalho.", "a piedi (a pé), in macchina (de carro), in autobus (de ônibus), in bici (de bicicleta)."],
+["Che ore sono?", "Que horas são?", "Também se diz \"Che ora è?\". Respostas: sono le nove, è l'una, è mezzogiorno."],
+["Sono le nove e mezza.", "São nove e meia.", "e un quarto (e quinze), meno un quarto (quinze para)."],
+["Di solito pranzo verso l'una.", "Normalmente almoço lá pela uma.", "Di solito = normalmente. Verso = por volta de (com horas). Pranzare = almoçar."],
+["Il pomeriggio lavoro in ufficio.", "À tarde trabalho no escritório.", "la mattina (de manhã), il pomeriggio (à tarde), la sera (à noite). Não precisa de preposição."],
+["Torno a casa alle sette.", "Volto para casa às sete.", "Tornare = voltar. \"A casa\" = para casa, sem artigo."],
+["La sera leggo un libro.", "À noite leio um livro.", "Leggere: leggo, leggi, legge. O g é duro em leggo (\"légo\") e suave em leggi (\"lédji\")."],
+["Vado a letto tardi.", "Vou dormir tarde.", "Andare a letto = ir para a cama. Tardi = tarde (horário); o oposto é presto (cedo). A tarde, o período, é il pomeriggio."],
+["Non mi annoio mai.", "Nunca fico entediado.", "Annoiarsi = entediar-se. Nunca = non... mai, e o non é obrigatório, como em \"não... nunca\"."]],
+w:[["svegliarsi", "acordar"], ["la colazione", "o café da manhã"], ["il pranzo", "o almoço"], ["la cena", "o jantar"], ["presto", "cedo"], ["tardi", "tarde"], ["di solito", "normalmente"], ["sempre", "sempre"]],
+ex:[["A che ora ti svegli?", "A que horas você acorda?", "Mi sveglio alle sette.", "Il conto, per favore.", "Giri a destra."],
+["Che ore sono?", "Que horas são?", "Sono le nove e mezza.", "Piacere, sono Bia.", "Un chilo di pomodori."],
+["Dove fai colazione?", "Onde você toma café da manhã?", "Di solito al bar.", "Sto bene, grazie.", "Davanti al cinema."],
+["Come vai al lavoro?", "Como você vai para o trabalho?", "Vado a piedi.", "È troppo salato.", "Volentieri!"]],
+gr:[["Verbos reflexivos", "Verbos terminados em -arsi, -ersi, -irsi levam um pronome antes do verbo: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano."],
+["Dizer as horas", "Sono le + número (sono le tre), mas è l'una, è mezzogiorno, è mezzanotte. \"Às\" é alle: alle otto, all'una."],
+["Com que frequência?", "sempre (sempre), spesso (muitas vezes), di solito (normalmente), qualche volta (às vezes), non... mai (nunca)."]],
+tela:"A TV italiana adora comissários de cidadezinhas à beira-mar: um mergulho de manhã cedo, um almoço demorado na trattoria, um passeio no píer. O almoço ainda é sagrado para muitos italianos, e nas cidades pequenas as lojas costumam fechar da 1 às 4 da tarde.",
+story:{t:"Una giornata con il commissario",d:"Bia está na Sicília pesquisando para uma nova série policial. Hoje ela acompanha o comissário Ferri o dia inteiro.",l:[
+{n:"8 da manhã, na frente da delegacia de uma cidadezinha siciliana à beira-mar."},
+{s:"Ferri",f:"Buongiorno, Bia! Pronta per una giornata con la polizia?",p:"Bom dia, Bia! Pronta para um dia com a polícia?"},
+{s:"Bia",f:"Prontissima! A che ora comincia, commissario?",p:"Prontíssima! A que horas o senhor começa, comissário?"},
+{s:"Ferri",f:"Di solito mi sveglio alle sei e vado a nuotare.",p:"Normalmente acordo às seis e vou nadar."},
+{s:"Bia",f:"Alle sei? Che presto!",p:"Às seis? Que cedo!"},
+{s:"Ferri",f:"Poi faccio colazione al bar e vado in ufficio a piedi.",p:"Depois tomo café da manhã no bar e vou a pé para o escritório."},
+{q:"O que o comissário faz antes do café da manhã?",o:["Vai nadar", "Lê o jornal", "Volta para a cama"],a:0},
+{n:"À uma hora, o comissário olha o relógio."},
+{s:"Bia",f:"Che ore sono?",p:"Que horas são?"},
+{s:"Ferri",f:"È l'una. È ora di pranzo!",p:"É uma hora. Hora do almoço!"},
+{pick:["Andiamo in trattoria?", "Mi sveglio alle sette.", "Il conto è sbagliato."],a:0,s:"Bia",p:"Vamos à trattoria?"},
+{s:"Ferri",f:"Certo. Ma a pranzo non si parla mai di lavoro!",p:"Claro. Mas no almoço nunca se fala de trabalho!"},
+{q:"Qual é a regra do comissário no almoço?",o:["Não falar de trabalho", "Não comer peixe", "Nada de celular na mesa"],a:0},
+{n:"À noite, no píer."},
+{s:"Bia",f:"E la sera cosa fa, commissario?",p:"E à noite, o que o senhor faz, comissário?"},
+{s:"Ferri",f:"Leggo un libro e vado a letto tardi. Non mi annoio mai.",p:"Leio um livro e vou dormir tarde. Nunca fico entediado."},
+{s:"Bia",f:"Che bella vita!",p:"Que vida boa!"}]}},
+
+{t:"Dal medico",pt:"No médico",insp:"Caro Diario (Caro diario)",topic:"Dizer o que dói, descrever sintomas e entender o médico",col:"#d1495b",ic:"cross",
+ph:[
+["Non mi sento bene.", "Não estou me sentindo bem.", "Sentirsi = sentir-se. Mi sento meglio = estou me sentindo melhor."],
+["Ho mal di testa.", "Estou com dor de cabeça.", "avere mal di + parte do corpo: mal di gola (dor de garganta), mal di pancia (dor de barriga), mal di denti (dor de dente)."],
+["Mi fa male la schiena.", "Minhas costas doem.", "Fare male = doer. No plural: mi fanno male i piedi. Usa-se o artigo, não o possessivo."],
+["Ho la febbre.", "Estou com febre.", "Com avere: ho la febbre, ho il raffreddore (resfriado), ho la tosse (tosse)."],
+["Da quanto tempo?", "Há quanto tempo?", "O médico quer saber desde quando. Responda com da: da ieri (desde ontem), da due giorni."],
+["Da due giorni.", "Há dois dias.", "da + tempo, com o verbo no presente: sto male da due giorni (estou mal há dois dias)."],
+["Vorrei prendere un appuntamento.", "Queria marcar uma consulta.", "Prendere un appuntamento = marcar uma consulta. O clínico geral é il medico di base."],
+["Sono allergico alla penicillina.", "Sou alérgico à penicilina.", "allergico (ele), allergica (ela) + a. Uma frase que vale saber de cor."],
+["Deve riposare.", "O senhor precisa descansar.", "Dovere + infinitivo = dever, precisar. Deve é a forma do Lei (o senhor, a senhora)."],
+["Prenda queste pastiglie due volte al giorno.", "Tome estes comprimidos duas vezes ao dia.", "Prenda = imperativo formal de prendere. una volta, due volte al giorno = uma, duas vezes ao dia."],
+["Dov'è la farmacia più vicina?", "Onde fica a farmácia mais próxima?", "As farmácias italianas têm uma cruz verde. Muitos remédios precisam de receita (la ricetta)."],
+["Guarisci presto!", "Melhoras!", "Guarire = sarar. Informal; formal: guarisca presto!"]],
+w:[["la testa", "a cabeça"], ["la gola", "a garganta"], ["la pancia", "a barriga"], ["la schiena", "as costas"], ["la febbre", "a febre"], ["il medico", "o médico"], ["la farmacia", "a farmácia"], ["la ricetta", "a receita"]],
+ex:[["Come si sente?", "Como o senhor está se sentindo?", "Non mi sento bene. Ho mal di testa.", "Al banco, grazie.", "Vado a piedi."],
+["Da quanto tempo ha la febbre?", "Há quanto tempo está com febre?", "Da due giorni.", "Alle otto e mezza.", "Per me lo stesso."],
+["È allergico a qualche medicina?", "O senhor é alérgico a algum remédio?", "Sì, sono allergico alla penicillina.", "Sono le nove.", "Un caffè, per favore."],
+["Cosa le fa male?", "O que está doendo?", "Mi fa male la schiena.", "Volentieri!", "Il conto, per favore."]],
+gr:[["Dizer o que dói", "Ho mal di testa, mal di gola, mal di pancia. Ou use fare male, que funciona como piacere: mi fa male la testa, mi fanno male le gambe."],
+["Presente + da", "Para algo que começou no passado e continua, o italiano usa o presente: ho la tosse da tre giorni (estou com tosse há três dias)."],
+["Imperativo formal", "O médico fala com você usando Lei: prenda (tome), beva (beba), riposi (descanse). Informal: prendi, bevi, riposa."]],
+tela:"Em Caro Diario, Nanni Moretti conta, com muita ironia, como passou de médico em médico com uma coceira que ninguém conseguia explicar. Na Itália, o primeiro passo é o medico di base (clínico geral), e os farmacêuticos também dão conselhos.",
+story:{t:"Un brutto raffreddore",d:"De volta a Roma, Bia acorda com dor de garganta e vai ao clínico geral.",l:[
+{n:"Terça de manhã, no consultório da doutora Conti."},
+{s:"Conti",f:"Buongiorno, si accomodi. Cosa le succede?",p:"Bom dia, sente-se. O que está acontecendo?"},
+{s:"Bia",f:"Non mi sento bene. Ho mal di gola e mal di testa.",p:"Não estou me sentindo bem. Estou com dor de garganta e dor de cabeça."},
+{s:"Conti",f:"Ha la febbre?",p:"Está com febre?"},
+{s:"Bia",f:"Sì, un po'. Trentotto.",p:"Sim, um pouco. Trinta e oito."},
+{s:"Conti",f:"Da quanto tempo?",p:"Há quanto tempo?"},
+{pick:["Da due giorni.", "Alle sette e mezza.", "In macchina."],a:0,s:"Bia",p:"Há dois dias."},
+{q:"Quais são os sintomas da Bia?",o:["Dor de garganta, dor de cabeça e febre", "Dor nas costas", "Dor de barriga"],a:0},
+{s:"Conti",f:"È allergica a qualche medicina?",p:"A senhora é alérgica a algum remédio?"},
+{s:"Bia",f:"Sì, alla penicillina.",p:"Sim, à penicilina."},
+{s:"Conti",f:"Va bene. Prenda queste pastiglie due volte al giorno, dopo i pasti.",p:"Tudo bem. Tome estes comprimidos duas vezes ao dia, depois das refeições."},
+{s:"Conti",f:"E deve riposare. Niente lavoro per tre giorni!",p:"E precisa descansar. Nada de trabalho por três dias!"},
+{q:"Com que frequência a Bia deve tomar os comprimidos?",o:["Duas vezes ao dia, depois das refeições", "Uma vez ao dia", "De hora em hora"],a:0},
+{s:"Bia",f:"Grazie, dottoressa. Dov'è la farmacia più vicina?",p:"Obrigada, doutora. Onde fica a farmácia mais próxima?"},
+{s:"Conti",f:"Qui all'angolo, con la croce verde. Guarisca presto!",p:"Aqui na esquina, com a cruz verde. Melhoras!"}]}},
+
+{t:"La casa in affitto",pt:"Uma casa para alugar",insp:"A Janela da Frente (La finestra di fronte)",topic:"Procurar apartamento, descrever a casa e dividir as tarefas",col:"#7a5c2e",ic:"house",
+ph:[
+["Cerco un appartamento in affitto.", "Procuro um apartamento para alugar.", "In affitto = para alugar. L'affitto = o aluguel. Monolocale é uma quitinete."],
+["Quante stanze ci sono?", "Quantos cômodos tem?", "C'è = tem, há (singular); ci sono = tem, há (plural)."],
+["C'è una camera da letto e un bagno.", "Tem um quarto e um banheiro.", "la camera (da letto) = quarto, il bagno = banheiro, la cucina = cozinha, il soggiorno = sala."],
+["Quanto è l'affitto al mese?", "Quanto é o aluguel por mês?", "Al mese = por mês. Os donos costumam pedir caução (la caparra)."],
+["Le spese sono incluse?", "As despesas estão incluídas?", "Le spese = contas e condomínio. Incluse concorda com spese (feminino plural)."],
+["L'appartamento è al terzo piano.", "O apartamento fica no terceiro andar.", "primo, secondo, terzo, quarto, quinto. O térreo é il piano terra."],
+["C'è l'ascensore?", "Tem elevador?", "Pergunte antes de assinar: muitos prédios antigos no centro das cidades italianas não têm!"],
+["La cucina è piccola ma luminosa.", "A cozinha é pequena mas bem iluminada.", "Os adjetivos concordam: cucina piccola, bagno piccolo. Luminoso = com muita luz."],
+["Chi lava i piatti?", "Quem lava a louça?", "Lavare i piatti = lavar a louça. Quem divide a casa são i coinquilini."],
+["Oggi tocca a te pulire il bagno.", "Hoje é a sua vez de limpar o banheiro.", "Tocca a me / a te / a lui = é a minha / sua / dele vez. Pulire: pulisco, pulisci, pulisce."],
+["Butto la spazzatura.", "Eu levo o lixo para fora.", "Buttare = jogar (fora). Os italianos separam o lixo (la raccolta differenziata), muitas vezes em dias fixos."],
+["Mi piace molto questa casa!", "Gosto muito desta casa!", "Casa é casa e lar. Mi piace + uma coisa, mi piacciono + várias."]],
+w:[["la casa", "a casa"], ["la stanza", "o cômodo"], ["la camera da letto", "o quarto"], ["il bagno", "o banheiro"], ["la cucina", "a cozinha"], ["l'affitto", "o aluguel"], ["il piano", "o andar"], ["pulire", "limpar"]],
+ex:[["Quante stanze ci sono?", "Quantos cômodos tem?", "C'è una camera da letto e un bagno.", "Ho mal di testa.", "Alle otto."],
+["Quanto è l'affitto?", "Quanto é o aluguel?", "Seicento euro al mese, spese incluse.", "Mi sveglio presto.", "Piacere!"],
+["A che piano è l'appartamento?", "Em que andar fica o apartamento?", "Al terzo piano, ma c'è l'ascensore.", "Un caffè, per favore.", "Da due giorni."],
+["Chi pulisce il bagno oggi?", "Quem limpa o banheiro hoje?", "Tocca a te!", "Volentieri, grazie.", "Sono brasiliana."]],
+gr:[["C'è e ci sono", "Tem / há (singular) = c'è (c'è un bagno). Tem / há (plural) = ci sono (ci sono due camere). Igual nas perguntas: c'è l'ascensore?"],
+["Números ordinais", "primo, secondo, terzo, quarto, quinto... Concordam como adjetivos: il terzo piano, la terza porta a destra."],
+["Verbos como pulire", "Alguns verbos em -ire ganham -isc-: pulisco, pulisci, pulisce, puliamo, pulite, puliscono. Mesmo padrão: capire (capisco), finire (finisco)."]],
+tela:"Em A Janela da Frente, uma mulher em Roma passa as noites observando o vizinho do outro lado do pátio. Muitos italianos moram num condominio, um prédio em volta de um pátio, onde os vizinhos sabem da vida uns dos outros e das regras do prédio.",
+story:{t:"La stanza con vista",d:"Bia quer se mudar. Hoje ela visita um apartamento em Trastevere com a dona, a signora Bruna.",l:[
+{n:"Sábado de manhã, na frente de um prédio antigo em Trastevere."},
+{s:"Bruna",f:"Buongiorno! Viene per l'appartamento?",p:"Bom dia! Veio pelo apartamento?"},
+{s:"Bia",f:"Sì, buongiorno. Quante stanze ci sono?",p:"Sim, bom dia. Quantos cômodos tem?"},
+{s:"Bruna",f:"C'è una camera da letto, un bagno, la cucina e un piccolo soggiorno.",p:"Tem um quarto, um banheiro, a cozinha e uma salinha."},
+{s:"Bia",f:"A che piano è?",p:"Em que andar fica?"},
+{s:"Bruna",f:"Al quinto piano.",p:"No quinto andar."},
+{pick:["C'è l'ascensore?", "Ho mal di gola.", "Sono le nove."],a:0,s:"Bia",p:"Tem elevador?"},
+{s:"Bruna",f:"Purtroppo no. Ma la vista è bellissima!",p:"Infelizmente não. Mas a vista é lindíssima!"},
+{q:"Qual é o problema do apartamento?",o:["Não tem elevador", "Não tem cozinha", "É escuro demais"],a:0},
+{n:"Cinco andares depois, Bia entra na cozinha."},
+{s:"Bia",f:"La cucina è piccola ma luminosa. Quanto è l'affitto?",p:"A cozinha é pequena mas bem iluminada. Quanto é o aluguel?"},
+{s:"Bruna",f:"Settecento euro al mese.",p:"Setecentos euros por mês."},
+{s:"Bia",f:"Le spese sono incluse?",p:"As despesas estão incluídas?"},
+{s:"Bruna",f:"Sì, tutto incluso. Ma attenzione: la spazzatura si butta solo la sera!",p:"Sim, tudo incluído. Mas atenção: o lixo só se leva para fora à noite!"},
+{q:"Quanto é o aluguel?",o:["700 euros por mês, com as despesas", "700 euros mais as despesas", "500 euros por mês"],a:0},
+{s:"Bia",f:"Mi piace molto questa casa! La prendo.",p:"Gosto muito desta casa! Vou ficar com ela."},
+{s:"Bruna",f:"Benissimo! Benvenuta nel condominio!",p:"Ótimo! Bem-vinda ao prédio!"}]}},
+
+{t:"In vacanza al mare",pt:"Férias na praia",insp:"Aquele que Sabe Viver (Il sorpasso)",topic:"Pegar o trem, fazer check-in no hotel e passar um dia na praia",col:"#127fbf",ic:"train",
+ph:[
+["Un biglietto per Genova, andata e ritorno.", "Uma passagem para Gênova, ida e volta.", "Andata e ritorno = ida e volta. Solo andata = só ida."],
+["Da quale binario parte il treno?", "De qual plataforma sai o trem?", "Il binario = plataforma, linha. Partire = partir, sair; arrivare = chegar."],
+["Il treno è in ritardo di dieci minuti.", "O trem está dez minutos atrasado.", "in ritardo (atrasado), in orario (no horário), in anticipo (adiantado)."],
+["Ho prenotato una camera doppia.", "Reservei um quarto duplo.", "Passado com avere: ho prenotato. Camera singola, doppia, matrimoniale (cama de casal)."],
+["A che ora è la colazione?", "A que horas é o café da manhã?", "Também é útil: la colazione è inclusa? (o café da manhã está incluído?)."],
+["La camera ha la vista sul mare?", "O quarto tem vista para o mar?", "Sul = su + il. Nos anúncios de hotel aparece também \"vista mare\"."],
+["Quanto costano un ombrellone e due lettini?", "Quanto custam um guarda-sol e duas espreguiçadeiras?", "Muitas praias italianas têm lidi (clubes de praia) onde se aluga isso. Costano está no plural."],
+["L'acqua è fredda!", "A água está fria!", "L'acqua é feminino: fredda, calda. Freddo / caldo para palavras masculinas."],
+["Andiamo a fare il bagno?", "Vamos dar um mergulho?", "Fare il bagno = entrar no mar (e também tomar banho de banheira). Nuotare = nadar."],
+["Mi metti la crema sulla schiena?", "Passa protetor nas minhas costas?", "Uma pergunta no presente funciona como pedido amigável. La crema solare = protetor solar."],
+["Sono andata in spiaggia ogni giorno.", "Fui à praia todos os dias.", "Verbos de movimento usam essere no passado: sono andato (homem), sono andata (mulher)."],
+["Che bella vacanza!", "Que férias maravilhosas!", "La vacanza = férias (no singular ou plural). Le ferie = as férias do trabalho."]],
+w:[["il treno", "o trem"], ["il binario", "a plataforma"], ["la valigia", "a mala"], ["l'albergo", "o hotel"], ["la spiaggia", "a praia"], ["il mare", "o mar"], ["prenotare", "reservar"], ["la vacanza", "as férias"]],
+ex:[["Solo andata?", "Só ida?", "No, andata e ritorno, per favore.", "Ho mal di pancia.", "Al terzo piano."],
+["Il treno è in orario?", "O trem está no horário?", "No, è in ritardo di dieci minuti.", "Mi piace molto.", "Vado a letto tardi."],
+["Ha una prenotazione?", "O senhor tem reserva?", "Sì, ho prenotato una camera doppia.", "Tocca a te.", "Da due giorni."],
+["Andiamo a fare il bagno?", "Vamos dar um mergulho?", "Sì, ma l'acqua è fredda!", "Il conto, per favore.", "Sono le sette."]],
+gr:[["Passado com avere", "A maioria dos verbos: avere + particípio. -are → -ato, -ere → -uto, -ire → -ito: ho prenotato, ho avuto, ho dormito."],
+["Passado com essere", "Verbos de movimento e mudança (andare, partire, arrivare, tornare) usam essere, e o particípio concorda: Luca è partito, Bia è partita, siamo arrivati."],
+["Preposição + artigo", "a, da, di, in, su se juntam com o artigo: al mare, dal binario 3, del treno, nella camera, sul mare."]],
+tela:"Em Aquele que Sabe Viver (Il sorpasso), dois homens rodam pelo litoral num conversível durante o Ferragosto, o feriado de meados de agosto em que meia Itália vai para a praia. Em agosto muitas lojas da cidade fecham e as praias lotam.",
+story:{t:"Ferragosto in Liguria",d:"É agosto. Bia e Luca pegam o trem de Roma para o litoral da Ligúria.",l:[
+{n:"Estação Roma Termini, 7 da manhã. Luca está na bilheteria."},
+{s:"Luca",f:"Due biglietti per Genova, andata e ritorno.",p:"Duas passagens para Gênova, ida e volta."},
+{s:"Impiegata",f:"Ecco. Il treno parte dal binario otto, ma è in ritardo di venti minuti.",p:"Aqui estão. O trem sai da plataforma oito, mas está vinte minutos atrasado."},
+{q:"Qual é o problema com o trem?",o:["Está vinte minutos atrasado", "Foi cancelado", "Sai da plataforma dois"],a:0},
+{n:"À noite, num hotelzinho à beira-mar."},
+{s:"Bia",f:"Buonasera. Ho prenotato una camera doppia.",p:"Boa noite. Reservei um quarto duplo."},
+{s:"Receptionist",f:"Sì, ecco la chiave. Camera ventuno, con vista sul mare.",p:"Sim, aqui está a chave. Quarto vinte e um, com vista para o mar."},
+{pick:["A che ora è la colazione?", "Mi fa male la schiena.", "C'è una camera da letto."],a:0,s:"Bia",p:"A que horas é o café da manhã?"},
+{s:"Receptionist",f:"Dalle sette alle dieci, in terrazza.",p:"Das sete às dez, no terraço."},
+{n:"Na manhã seguinte, na praia."},
+{s:"Luca",f:"Quanto costano un ombrellone e due lettini?",p:"Quanto custam um guarda-sol e duas espreguiçadeiras?"},
+{s:"Bagnino",f:"Trenta euro al giorno.",p:"Trinta euros por dia."},
+{s:"Luca",f:"Trenta euro?! Va bene... Andiamo a fare il bagno?",p:"Trinta euros?! Tudo bem... Vamos dar um mergulho?"},
+{s:"Bia",f:"Aiuto! L'acqua è fredda!",p:"Socorro! A água está fria!"},
+{q:"O que a Bia acha da água?",o:["Está fria", "Está quente", "Está suja"],a:0},
+{n:"Uma semana depois, no trem de volta a Roma."},
+{s:"Bia",f:"Sono andata in spiaggia ogni giorno. Che bella vacanza!",p:"Fui à praia todos os dias. Que férias maravilhosas!"},
+{s:"Luca",f:"Sì... ma la prossima volta, niente lettini da trenta euro!",p:"Sim... mas da próxima vez, nada de espreguiçadeira de trinta euros!"}]}}
 ];
 const NEXT=[
-["Seção 2 · Explorador (A1)",["La giornata del commissario (rotina, inspirada em Montalbano)","Dal medico (saúde e corpo)","La casa in affitto (moradia e tarefas)","In vacanza al mare (trem, hotel e praia)"]],
 ["Seção 3 · Viajante (A2)",["Il matrimonio (família e opiniões)","Natale in famiglia","Il colloquio di lavoro","Giallo a Napoli (imperfeito e passado próximo)"]]];
 </script>
 <script>
@@ -545,11 +711,15 @@ volcano:'<path d="M3 58l20-32h18l20 32z"/><path d="M23 26c3-4 15-4 18 0l-4 6c-3-
 plate:'<circle cx="32" cy="34" r="22"/><circle cx="32" cy="34" r="14" fill="rgba(0,0,0,.22)"/><path d="M4 12v14a4 4 0 0 0 4 4v26M8 12v12M12 12v14a4 4 0 0 1-4 4M58 12c-5 4-5 14 0 18v26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
 pot:'<path d="M26 16h12v6H26z"/><path d="M6 24h52v6H6z"/><path d="M11 30h42v18a10 10 0 0 1-10 10H21a10 10 0 0 1-10-10z"/><path d="M24 4c-2 3 2 5 0 8M32 2c-2 3 2 5 0 8M40 4c-2 3 2 5 0 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
 sun:'<circle cx="22" cy="20" r="10"/><path d="M22 2v5M22 33v5M4 20h5M35 20h5M9 7l4 4M31 29l4 4M9 33l4-4M31 11l4-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M38 30a16 16 0 0 1 22 14H16a16 16 0 0 1 22-14z"/><path d="M38 44v16" stroke="#fff" stroke-width="3"/><path d="M2 58c10-4 50-4 60 0v4H2z"/>',
-ticket:'<path d="M6 16h52v9a7 7 0 0 0 0 14v9H6v-9a7 7 0 0 0 0-14z"/><path d="M42 18v28" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-dasharray="4 4"/><path d="M15 26h20M15 32h16M15 38h20" stroke="rgba(0,0,0,.35)" stroke-width="3"/>'};
+ticket:'<path d="M6 16h52v9a7 7 0 0 0 0 14v9H6v-9a7 7 0 0 0 0-14z"/><path d="M42 18v28" stroke="rgba(0,0,0,.35)" stroke-width="3" stroke-dasharray="4 4"/><path d="M15 26h20M15 32h16M15 38h20" stroke="rgba(0,0,0,.35)" stroke-width="3"/>',
+badge:'<path d="M32 4l7 10 12-2-2 12 10 8-10 8 2 12-12-2-7 10-7-10-12 2 2-12-10-8 10-8-2-12 12 2z"/><circle cx="32" cy="32" r="9" fill="rgba(0,0,0,.28)"/>',
+cross:'<path d="M24 6h16v18h18v16H40v18H24V40H6V24h18z"/><path d="M28 28h8v8h-8z" fill="rgba(0,0,0,.22)"/>',
+house:'<path d="M32 6L4 30h8v28h40V30h8z"/><path d="M26 58V42h12v16zM17 34h9v8h-9zM38 34h9v8h-9z" fill="rgba(0,0,0,.3)"/>',
+train:'<rect x="12" y="6" width="40" height="44" rx="10"/><rect x="18" y="13" width="28" height="15" rx="3" fill="rgba(0,0,0,.3)"/><circle cx="22" cy="39" r="4" fill="rgba(0,0,0,.3)"/><circle cx="42" cy="39" r="4" fill="rgba(0,0,0,.3)"/><path d="M20 50l-8 10M44 50l8 10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'};
 
 const P={},ALL=[];
 UNITS.forEach((u,ui)=>{u.i=ui;u.ids=u.ph.map((p,pi)=>{const id='u'+ui+'p'+pi;P[id]={id,u:ui,fr:p[0],pt:p[1],note:p[2]};ALL.push(id);return id})});
-const NAMES=new Set(['Bia','Roma','São','Paulo','Giulia','Elena','Sofia','Ricci','Franco','Sara','Lila','Napoli','Toledo','Marisa','Mattia','Luca','Fellini','Lecce','Rosa','Milano','Rio','Italia','Brasile','Stella','Lei','Le','Nonna']);
+const NAMES=new Set(['Bia','Roma','São','Paulo','Giulia','Elena','Sofia','Ricci','Franco','Sara','Lila','Napoli','Toledo','Marisa','Mattia','Luca','Fellini','Lecce','Rosa','Milano','Rio','Italia','Brasile','Stella','Lei','Le','Nonna','Ferri','Conti','Bruna','Genova','Liguria','Trastevere','Sicilia','Ferragosto']);
 const toks=s=>s.replace(/[.,!?;:«»"…]/g,' ').split(/\s+/).filter(Boolean);
 const ttoks=s=>{const t=toks(s);if(t[0]&&!NAMES.has(t[0]))t[0]=t[0].charAt(0).toLowerCase()+t[0].slice(1);return t};
 const norm=s=>toks(s.toLowerCase().replace(/[’`]/g,"'").replace(/-/g,' ')).join(' ');
@@ -628,7 +798,7 @@ function build(ids,n,o={}){ids=ids.filter(Boolean);let q=[];let pool=shuf(ids);i
 let tab='path';
 function hdr(){const s=streakNow();$('#h-streak').innerHTML=I.fire+s+(s===1?' dia':' dias');$('#h-streak').classList.toggle('off',st.last!==dayStr())}
 function render(){hdr();missions();document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));const v={path:vPath,prac:vPrac,me:vMe}[tab]();$('#main').innerHTML=v;$('#side').innerHTML=vSide();save()}
-function vPath(){const ci=curIdx();const off=[0,58,82,58,0,-58];const SEC=[[0,'Seção 1 · Fundamentos (A1)']];let h='';UNITS.forEach((u,ui)=>{const sc=SEC.find(x=>x[0]===ui);if(sc)h+=`<div class="sec-h" id="sec-${ui}">${sc[1]}</div>`;h+=`<section class="unit" id="unit-${ui}"><div class="band" style="background:${u.col}"><div><small>Unidade ${ui+1} · inspirada em ${esc(u.insp)}</small><h2>${esc(u.t)}</h2><p>${esc(u.pt)}: ${esc(u.topic)}</p><button class="gb" data-a="guide" data-u="${ui}">${I.guide} Guia da unidade</button></div><svg class="art" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">${ART[u.ic]}</svg></div><div class="nodes">`;
+function vPath(){const ci=curIdx();const off=[0,58,82,58,0,-58];const SEC=[[0,'Seção 1 · Fundamentos (A1)'],[8,'Seção 2 · Explorador (A1)']];let h='';UNITS.forEach((u,ui)=>{const sc=SEC.find(x=>x[0]===ui);if(sc)h+=`<div class="sec-h" id="sec-${ui}">${sc[1]}</div>`;h+=`<section class="unit" id="unit-${ui}"><div class="band" style="background:${u.col}"><div><small>Unidade ${ui+1} · inspirada em ${esc(u.insp)}</small><h2>${esc(u.t)}</h2><p>${esc(u.pt)}: ${esc(u.topic)}</p><button class="gb" data-a="guide" data-u="${ui}">${I.guide} Guia da unidade</button></div><svg class="art" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">${ART[u.ic]}</svg></div><div class="nodes">`;
  NODES.filter(n=>n.u===ui).forEach((n,k)=>{const d=done(n),cur=n.idx===ci,lock=n.idx>ci;const cls=d?'done':lock?'lock':'';const ic=d?I.check:lock?I.lock:n.ic;const pr=st.prog[n.id]||0;
   h+=`<button class="node ${cls} ${cur?'cur':''}" style="--c:${u.col};background:${u.col};box-shadow:0 7px 0 color-mix(in srgb,${u.col} 70%,#000);transform:translateX(${off[k]}px)" data-a="node" data-n="${n.idx}" aria-label="${esc(n.name)}${d?' (concluída)':lock?' (bloqueada)':''}">${ic}${cur?`<span class="lbl">${pr?'Continuar':'Começar'}</span>`:''}${n.need>1&&!d&&pr?`<span class="pr">${pr}/${n.need}</span>`:''}</button>`});
  h+=`</div><div class="anki"><button class="btn sec" data-a="anki" data-u="${ui}">Exportar para Anki <small>· Italiano → Português</small></button></div></section>`});
@@ -648,7 +818,7 @@ function vMe(){const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.g
  return`<div class="pg"><h1>Seu progresso</h1><div class="grid2"><div class="card"><span class="mut small">Ofensiva</span><p class="big">${streakNow()} dias</p></div><div class="card"><span class="mut small">XP total</span><p class="big">${st.xp}</p></div><div class="card"><span class="mut small">Frases aprendidas</span><p class="big">${ALL.filter(seen).length}/${ALL.length}</p></div><div class="card"><span class="mut small">Etapas concluídas</span><p class="big">${lc}/${NODES.length}</p></div></div>
  ${today()}
  <div class="card"><h3>XP nos últimos 7 dias</h3><div class="days">${d.map(([l,v])=>`<div><span>${v||''}</span><i style="height:${v/mx*100}%"></i>${l}</div>`).join('')}</div></div>
- <div class="card"><h3>Conquistas</h3><p class="mut small" style="margin-top:0">${[['Primeira cena',st.stats.les>=1],['Contador de histórias (3 histórias)',st.stats.sto>=3],['Perfeccionista (5 lições sem erro)',st.stats.perf>=5],['Ofensiva de 7 dias',st.streak>=7],['Combo de 15',st.stats.best>=15],['Fim da Seção 1',secDone(0,8)]].map(([t,o])=>`${o?'✓':'○'} ${t}`).join('<br>')}</p></div>
+ <div class="card"><h3>Conquistas</h3><p class="mut small" style="margin-top:0">${[['Primeira cena',st.stats.les>=1],['Contador de histórias (3 histórias)',st.stats.sto>=3],['Perfeccionista (5 lições sem erro)',st.stats.perf>=5],['Ofensiva de 7 dias',st.streak>=7],['Combo de 15',st.stats.best>=15],['Fim da Seção 1',secDone(0,8)],['Fim da Seção 2',secDone(8,12)]].map(([t,o])=>`${o?'✓':'○'} ${t}`).join('<br>')}</p></div>
  <div class="card"><h3>Meta diária</h3><div class="pick">${[[10,'Leve'],[20,'Regular'],[30,'Séria'],[50,'Intensa']].map(([g,l])=>`<button class="chip ${st.goal===g?'on':''}" data-a="goal" data-g="${g}">${l} · ${g} XP</button>`).join('')}</div></div>
  <div class="card"><h3>Áudio em italiano</h3><p class="mut small" style="margin-top:0">${hasSS&&VO?`Usa a voz italiana do seu sistema (${esc(VO.name)}).`:'Usa áudio italiano online, então precisa de internet.'}</p><div class="pick"><button class="chip ${st.audio?'on':''}" data-a="audio" ${canSpeak?'':'disabled'}>${st.audio?'Áudio ligado':'Áudio desligado'}</button><button class="chip" data-a="say" data-t="Ciao! Benvenuti al cinema.">Testar voz</button></div></div>
  <div class="card"><h3>Onde seu progresso fica salvo</h3>${SBC?sbCard():`<p class="mut small" style="margin:0">${CL.state==='cloud'?'Na sua conta Claude: abra o app em qualquer aparelho e continue de onde parou.':CL.state==='err'?'Não consegui falar com sua conta agora. O progresso continua salvo neste navegador e sobe para a conta quando a conexão voltar.':'Neste navegador. Ao abrir o app logado na sua conta Claude, ele passa a ser salvo na conta.'}</p>`}</div>
