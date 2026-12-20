@@ -56,6 +56,7 @@ svg{display:block}
 .band .gb{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid rgba(255,255,255,.5);font-weight:800;color:#fff}
 .band .gb:hover{background:rgba(255,255,255,.15)}
 .nodes{display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 0 18px}
+.anki{display:flex;justify-content:center;padding:0 16px 8px}.anki .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.anki .btn small{font-weight:600;color:var(--mut)}
 .node{position:relative;width:76px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .1s}
 .node svg{width:34px;height:34px}
 .node:active{transform:translateY(4px)}
@@ -630,7 +631,7 @@ function render(){hdr();missions();document.querySelectorAll('#nav button').forE
 function vPath(){const ci=curIdx();const off=[0,58,82,58,0,-58];const SEC=[[0,'Section 1 · Basics (A1)']];let h='';UNITS.forEach((u,ui)=>{const sc=SEC.find(x=>x[0]===ui);if(sc)h+=`<div class="sec-h" id="sec-${ui}">${sc[1]}</div>`;h+=`<section class="unit" id="unit-${ui}"><div class="band" style="background:${u.col}"><div><small>Unit ${ui+1} · inspired by ${esc(u.insp)}</small><h2>${esc(u.t)}</h2><p>${esc(u.pt)}: ${esc(u.topic)}</p><button class="gb" data-a="guide" data-u="${ui}">${I.guide} Unit guide</button></div><svg class="art" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">${ART[u.ic]}</svg></div><div class="nodes">`;
  NODES.filter(n=>n.u===ui).forEach((n,k)=>{const d=done(n),cur=n.idx===ci,lock=n.idx>ci;const cls=d?'done':lock?'lock':'';const ic=d?I.check:lock?I.lock:n.ic;const pr=st.prog[n.id]||0;
   h+=`<button class="node ${cls} ${cur?'cur':''}" style="--c:${u.col};background:${u.col};box-shadow:0 7px 0 color-mix(in srgb,${u.col} 70%,#000);transform:translateX(${off[k]}px)" data-a="node" data-n="${n.idx}" aria-label="${esc(n.name)}${d?' (completed)':lock?' (locked)':''}">${ic}${cur?`<span class="lbl">${pr?'Continue':'Start'}</span>`:''}${n.need>1&&!d&&pr?`<span class="pr">${pr}/${n.need}</span>`:''}</button>`});
- h+='</div></section>'});
+ h+=`</div><div class="anki"><button class="btn sec" data-a="anki" data-u="${ui}">Export to Anki <small>· Italian → English</small></button></div></section>`});
  NEXT.forEach(([t,l])=>{h+=`<div class="next"><h3>${esc(t)}</h3><p class="mut small">Coming soon.</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`});
  return h}
 function today(){const tx=todayXp(),ms=missions();return`<div class="card"><h3>Today's goal</h3><div class="row"><div class="bar grow"><i style="width:${Math.min(100,tx/st.goal*100)}%"></i></div><b>${tx}/${st.goal} XP</b></div>${ms.l.map(m=>{const d=MP.find(x=>x.id===m.id);const ok=m.p>=d.n;return`<div style="margin:12px 0 0"><div class="small row"><span class="grow">${ok?'✓ ':''}${esc(d.t(d.n))}</span><span class="mut">${m.p}/${d.n}</span></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${m.p/d.n*100}%"></i></div></div>`}).join('')}</div>`}
@@ -653,6 +654,17 @@ function vMe(){const d=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.g
  <div class="card"><h3>Where your progress is saved</h3>${SBC?sbCard():`<p class="mut small" style="margin:0">${CL.state==='cloud'?'In your Claude account: open the app on any device and pick up where you left off.':CL.state==='err'?'Could not reach your account right now. Progress is still saved in this browser and will sync to your account when the connection is back.':'In this browser. When you open the app signed in to your Claude account, it will be saved to your account.'}</p>`}</div>
  <div class="card"><h3>Start over</h3><p class="mut small" style="margin-top:0">Deletes all progress, in this browser and in your account.</p><button class="btn sec" data-a="reset">Delete progress</button></div></div>`}
 
+function ankiTxt(ui){const u=UNITS[ui];const cl=x=>String(x).replace(/[\t\r\n]+/g,' ').trim();const h=x=>cl(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const tag='Ciak_Italiano Ciak_Italiano::'+String(ui+1).padStart(2,'0')+'_'+u.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+ const rows=u.ph.map(p=>[h(p[0]),h(p[1])+(p[2]?'<br><br><small><i>'+h(p[2])+'</i></small>':''),tag+' frase']).concat((u.w||[]).map(w=>[h(w[0]),h(w[1]),tag+' parola']));
+ return{n:rows.length,p:u.ph.length,w:(u.w||[]).length,name:'anki-'+String(ui+1).padStart(2,'0')+'-'+u.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.txt',
+  txt:'#separator:tab\n#html:true\n#tags column:3\n'+rows.map(r=>r.join('\t')).join('\n')+'\n'}}
+function anki(ui){const a=ankiTxt(ui),u=UNITS[ui];AK=a;const canSh=(()=>{try{return!!(navigator.canShare&&navigator.canShare({files:[new File([a.txt],a.name,{type:'text/plain'})]}))}catch(e){return false}})();
+ modal(`<h2>Export to Anki</h2><p class="mut small" style="margin-top:0">Unit ${ui+1} · ${esc(u.t)}</p><p>${'{n} cards from this unit: {p} phrases and {w} words. Italian on the front, English on the back, with the grammar note.'.replace('{n}',a.n).replace('{p}',a.p).replace('{w}',a.w)}</p><p class="mut small">In Anki: File › Import, pick the .txt file. Separator, HTML and tags are set automatically.</p><div class="acts">${canSh?'<button class="btn" data-a="anki-sh">Share</button>':''}<button class="btn${canSh?' sec':''}" data-a="anki-dl">Download .txt</button><button class="btn sec" data-a="anki-cp">Copy text</button><button class="btn sec" data-a="close">Close</button></div>`)}
+let AK=null;
+function ankiDl(){if(!AK)return;const url=URL.createObjectURL(new Blob([AK.txt],{type:'text/plain;charset=utf-8'}));const l=document.createElement('a');l.href=url;l.download=AK.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast('File saved.')}
+async function ankiSh(){if(!AK)return;try{await navigator.share({files:[new File([AK.txt],AK.name,{type:'text/plain'})],title:AK.name})}catch(e){if(e&&e.name!=='AbortError')ankiDl()}}
+async function ankiCp(){if(!AK)return;try{await navigator.clipboard.writeText(AK.txt);toast('Copied. Paste it into a .txt file and import it in Anki.')}catch(e){try{const t=document.createElement('textarea');t.value=AK.txt;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?'Copied. Paste it into a .txt file and import it in Anki.':'Could not copy. Try Download or Share.')}catch(e2){toast('Could not copy. Try Download or Share.')}}}
 function modal(h){$('#modal').innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${h}</div>`;$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML=''}
 let tT;function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tT);tT=setTimeout(()=>e.style.display='none',3500)}
@@ -752,6 +764,10 @@ const A={
 tab:b=>{tab=b.dataset.v;closeModal();render();window.scrollTo(0,0)},
 node:b=>{const n=NODES[+b.dataset.n];if(n.idx>curIdx()){toast('Complete the earlier steps to unlock this.');return}startNode(n)},
 guide:b=>guide(+b.dataset.u),
+anki:b=>anki(+b.dataset.u),
+'anki-dl':()=>ankiDl(),
+'anki-sh':()=>ankiSh(),
+'anki-cp':()=>ankiCp(),
 close:()=>closeModal(),
 say:b=>say(b.dataset.t,!!b.dataset.slow),
 tile:b=>{if(S.checked)return;S.sel.push(+b.dataset.i);drawTiles();say(S.q[S.i].tiles[+b.dataset.i])},
